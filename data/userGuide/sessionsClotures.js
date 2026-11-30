@@ -1,6 +1,6 @@
 export default {
     id: "SESSIONS_CLOTURES",
-    title: "Sessions, Tiroir & Clôtures Z",
+    title: "Sessions, Tiroir, Ticket X & Clôtures Z",
     category: "TipTacCaisse",
     iconName: "Archive",
     color: "text-purple-600",
@@ -162,6 +162,10 @@ export default {
                 
                 Un rôle [PERM: Manager] ou [PERM: Admin] est impératif pour lancer la clôture Z. Une permission individuelle de réaliser les clôtures Z peut également être accordée aux rôles Vendeur ou Préparateur depuis l'écran de configuration des utilisateurs.
                 
+                [WARNING]Blocage des clôtures Z à vide (aucune session ouverte)
+                Il est désormais impossible de lancer ou de valider une clôture Z si aucune session de caisse n'a été ouverte (puis fermée) depuis la clôture précédente. Cette sécurité évite la création de Z vides et empêche l'apparition d'un faux écart négatif sur le fond de caisse reporté.
+                Seul cas particulier autorisé sans ouverture physique : lorsque des commandes de la boutique Web ont été enregistrées sur une journée de fermeture du magasin, le Z reste possible tout en conservant intact le fond de caisse physique laissé dans le tiroir.
+                
                 [📸 session_cloture_z_dashboard.jpg | lg]
                 [T]Tableau de bord de synthèse du Z
                 L'écran « Clôture Globale (Z) » rassemble et consolide l'ensemble des données d'activité de votre commerce :
@@ -217,6 +221,7 @@ export default {
                 — [KEY: En-tête légal] : Enseigne, forme juridique, ville, SIRET, RCS, NAF, TVA intra, numéro séquentiel inaltérable (ex : [KEY: CLÔTURE JOURNALIÈRE N° 42] ou [KEY: ARCHIVE N° Z-42] pour un duplicata) et plage de numérotation chronologique des tickets de la journée (ex : [KEY: Tickets : N° 1024 à N° 1089]).
                 — [KEY: Ventilation comptable du CA] : Total CA TTC et Total HT, accompagnés de la ventilation par nature d'activité : [KEY: Ventes négoce] (biens), [KEY: Production propre] et [KEY: Prestations services].
                 — [KEY: Retours et déductions] : Ligne distincte [KEY: Dont Retours (X)] isolant le nombre d'articles repris et le montant remboursé, montant des [KEY: Éco-participations] incluses et remises de cagnotte fidélité accordées.
+                — [KEY: Actions & Remises Caisse] : Récapitule chaque action rapide utilisée sur la journée avec le nombre d'applications, le montant total déduit et le repère [KEY: PAPIER] lorsqu'un justificatif physique (ex : bon anniversaire papier) doit être vérifié dans le tiroir.
                 — [KEY: Mouvements acomptes] : Encart dédié affiché automatiquement dès qu'une opération sur acompte a eu lieu sur la période, détaillant les [KEY: Acomptes encaissés], [KEY: Acomptes repris], [KEY: Acomptes remboursés] et [KEY: Indemnités abandon].
                 — [KEY: Ventilation TVA par taux] : Détaille pour chaque taux légal la base soumise et le montant de taxe collecté (ex : [KEY: TVA 20% (HT: 150.00 €) : 30.00 €]).
                 — [KEY: Répartition des encaissements] : Détaille chaque mode de règlement perçu avec son volume de transactions (quantité). Les lignes dont le solde net est nul (0,00 €) sont automatiquement épurées pour une parfaite clarté.
@@ -232,6 +237,36 @@ export default {
                 Ce montant cumulatif grandit à chaque clôture et additionne l'intégralité du chiffre d'affaires réalisé depuis le tout premier jour d'exploitation du logiciel. Il ne peut jamais être réinitialisé, même en cas de changement d'exercice comptable.
                 [ST][ICON: Lock | 14 | text-teal-600] La signature cryptographique :
                 Une empreinte numérique unique générée par algorithme SHA-256. Elle fusionne les totaux du jour avec la signature du Z précédent (ou le sceau d'initialisation de la caisse), formant une chaîne de blocs continue qu'aucun utilisateur ni technicien ne peut altérer a posteriori sans briser la preuve fiscale.
+                `
+        },
+        {
+            id: "ticket-x-lecture-intermediaire",
+            title: "7. Ticket X (Lecture intermédiaire provisoire et non fiscale)",
+            content:
+                `
+                Le Ticket X permet d'effectuer à tout moment de la journée une photographie en direct de votre activité commerciale et de votre tiroir-caisse, sans interrompre les ventes ni clôturer la journée.
+                
+                L'édition d'un Ticket X est réservée aux profils disposant du droit de clôture ([PERM: Manager], [PERM: Admin] ou collaborateur muni de la permission [KEY: Clôture Z]).
+                
+                [T]Où éditer un Ticket X ?
+                Deux points d'accès rapides sont à votre disposition :
+                [ST][ICON: FileText | 14 | text-teal-600] Depuis le Terminal Caisse :
+                Cliquez sur le bouton [BTN: X] (ou [BTN: Ticket X] / [BTN: Lecture X] selon la disposition choisie) placé juste à côté du bouton [BTN: Z Clôture] dans le cockpit de caisse.
+                [ST][ICON: Receipt | 14 | text-teal-600] Depuis le Back-Office (Comptabilité) :
+                Dans le module [LINK: LEGAL_COMPTA#historique-z-nf525 | Clôtures Journalières (Z)], cliquez sur le bouton [BTN: Éditer Ticket X (en cours)] en haut à droite.
+                
+                [T]Consultation à l'écran, actualisation et impression thermique
+                La fenêtre « Ticket X (Provisoire) » présente un panneau de synthèse à gauche et un aperçu fidèle du ticket thermique 80 mm à droite :
+                — [KEY: Synthèse en direct] : affiche instantanément le [KEY: CA TTC en cours], le volume de [KEY: Tickets], le [KEY: Théorique tiroir] estimé et le nombre de caisses actuellement ouvertes ou déjà fermées.
+                — [BTN: IMPRIMER LE TICKET X] : lance l'impression sur votre imprimante thermique ESC/POS uniquement sur action manuelle de votre part (aucune impression automatique n'est déclenchée à l'ouverture de la fenêtre).
+                — [BTN: ACTUALISER LES CHIFFRES] : recharge en un clic les encaissements les plus récents si une vente vient d'être conclue sur un autre poste.
+                
+                [T]Contenu du Ticket X et distinction NF525 face au Ticket Z
+                Le reçu thermique reprend les agrégats de la période en cours depuis la dernière clôture Z : CA TTC/HT, ventilation TVA par taux, répartition des encaissements, acomptes, actions/remises caisse, règlements B2B, détail par poste (avec mention [KEY: [OUVERT]] ou [KEY: [FERME]]) et [KEY: SITUATION THEORIQUE TIROIR] (fond initial, ventes espèces, mouvements manuels et prélèvements éventuels des services déjà fermés).
+                
+                [WARNING]Document provisoire — Ne clôture pas la journée
+                En stricte conformité NF525, un Ticket X porte systématiquement les mentions [KEY: *** LECTURE INTERMEDIAIRE ***], [KEY: TICKET X (PROVISOIRE)] et [KEY: DOCUMENT NON FISCAL]. Contrairement au Ticket Z, il ne ferme aucune session, n'enregistre aucune clôture en base, ne remet aucun compteur à zéro et n'affiche ni cumul perpétuel ni signature SHA-256.
+                [TIP]Usage conseillé : Idéal pour faire un point de chiffre d'affaires à mi-journée, contrôler l'état théorique des espèces avant un changement d'équipe ou vérifier l'avancement des ventes depuis le Back-Office.
                 `
         }
     ]

@@ -205,35 +205,36 @@ export default {
         },
         {
             id: "tresorerie-livre-caisse-mouvements",
-            title: "7. Livre de Caisse, Flux de Trésorerie et Motifs de Dépense",
-            // 📸 analytics_tresorerie_kpis_solde.jpg : Synthèse des flux financiers : Total Entrées (Apports), Total Sorties (Dépenses) et Solde Net des Mouvements.
-            // 📸 analytics_tresorerie_ou_part_argent.jpg : Bloc d'analyse visuelle « Où part l'argent ? » classant le Top 5 des motifs de sortie avec barres de progression.
-            // 📸 analytics_tresorerie_journal_solde_continu.jpg : Tableau chronologique des flux avec distinction Entrée/Sortie et colonne du solde progressif continu.
+            title: "7. Livre de Caisse Espèces, Trésorerie & Mouvements Manuels (OD)",
+            // 📸 analytics_tresorerie_kpis_solde.jpg : Synthèse des flux financiers : Report à Nouveau, Total Entrées Espèces, Total Sorties & Banque et Solde Tiroir.
+            // 📸 analytics_tresorerie_ou_part_argent.jpg : Bloc d'analyse visuelle classant le Top 5 des motifs de sorties manuelles avec barres de progression.
+            // 📸 analytics_tresorerie_journal_solde_continu.jpg : Tableau chronologique des flux avec catégories, mouvement et colonne Solde Tiroir continu.
             content:
                 `
-                Le module « Flux de Trésorerie » retrace l'intégralité des entrées et sorties d'espèces physiques non issues d'un encaissement client direct, formant le livre de caisse officiel de votre commerce.
+                Le module « Trésorerie & Livre de Caisse » suit de manière équilibrée l'ensemble des mouvements d'espèces de votre point de vente à travers deux vues complémentaires.
                 
                 [📸 analytics_tresorerie_kpis_solde.jpg | lg]
-                [T]Bilan net de la trésorerie physique
-                Trois indicateurs synthétisent les mouvements d'argent liquide :
-                — [KEY: Total Entrées (Apports)] : Montant cumulé des apports de monnaie et régularisations.
-                — [KEY: Total Sorties (Dépenses)] : Somme des retraits d'espèces pour achat de fournitures, prélèvements et dépôts en banque.
-                — [KEY: Solde Net des Mouvements] : Différence nette (Entrées - Sorties) sur la période étudiée.
-                
-                [📸 analytics_tresorerie_ou_part_argent.jpg | right | md]
-                [T]Analyse des postes de dépenses
-                Le bloc supérieur analyse vos sorties d'espèces et classe automatiquement le Top 5 des motifs justifiés (Dépôt Banque / Coffre, Achat de timbres ou fournitures, Prélèvement Direction...) :
-                Chaque motif indique la somme totale prélevée et une barre de progression représentant son poids relatif sur l'ensemble des dépenses de caisse.
-                [CLEAR]
+                [T]Onglet 1 : Livre de Caisse Espèces (Équilibré)
+                Quatre cartes de synthèse encadrent la période sélectionnée :
+                — [KEY: Report à Nouveau (Début)] : Fond de caisse physique exact présent dans les tiroirs au démarrage de la période (y compris les encaissements d'une session déjà ouverte avant minuit sur la période filtrée).
+                — [KEY: Total Entrées Espèces] : Cumul des recettes espèces (ventes comptoir et règlements espèces de factures B2B), apports de monnaie et écarts positifs éventuels.
+                — [KEY: Total Sorties & Banque] : Somme des dépenses payées en caisse, des dépôts banque/coffre effectués en journée, des prélèvements de fin de service et des écarts négatifs éventuels (les apports en provenance du coffre restent bien classés en [KEY: Apport Caisse] et non en dépôt banque).
+                — [KEY: Solde Tiroir (Fin de période)] : Position finale exacte des espèces en caisse, accompagnée du cumul des [KEY: Écarts cumulés].
                 
                 [📸 analytics_tresorerie_journal_solde_continu.jpg | left | md]
-                [T]Journal des flux et calcul du solde continu
-                Le tableau chronologique consigne chaque opération :
-                — La date et l'heure certifiées de la saisie.
-                — Le badge de nature : vert pour une [KEY: ENTRÉE], rouge pour une [KEY: SORTIE].
-                — Le nom de l'opérateur ayant signé le mouvement.
-                — Le motif réglementaire obligatoire sélectionné.
-                — La colonne [KEY: Solde Flux] : calcule mathématiquement la position financière du tiroir en temps réel au fil des mouvements.
+                [T]Réconciliation physique poste par poste et Export CSV
+                Le journal chronologique consolide toutes les catégories ([KEY: Ventes Espèces], [KEY: Apport Caisse], [KEY: Dépense Caisse], [KEY: Banque / Coffre] et [KEY: Écart Caisse]) avec calcul continu du [KEY: Solde Tiroir] :
+                — Réconciliation exacte à la fermeture de chaque session : le moteur compare le comptage réel de chaque poste à son solde théorique à l'heure précise de fermeture. Les sessions à cheval sur minuit, les services multiples sur une même journée, le multi-postes ou les filtres de période partiels ne génèrent ainsi aucun écart fantôme.
+                — Lecture cohérente du report : la ligne [KEY: Report à nouveau] se place automatiquement en bas de tableau lorsque le tri est décroissant (du plus récent au plus ancien) et en haut lorsqu'il est croissant.
+                — Export comptable : le bouton [BTN: Export CSV] exporte toujours le Livre de Caisse en ordre chronologique croissant depuis le report initial afin que la colonne [KEY: Solde Tiroir €] s'additionne exactement ligne par ligne.
+                [CLEAR]
+                
+                [📸 analytics_tresorerie_ou_part_argent.jpg | right | md]
+                [T]Onglet 2 : Mouvements Manuels & Audit (OD)
+                Basculez sur l'onglet [BTN: Mouvements Manuels & Audit (OD)] pour isoler les opérations de tiroir hors ventes :
+                — Trois cartes résument les [KEY: Apports Manuels (OD)], les [KEY: Sorties Manuelles (Banque & Frais)] et le [KEY: Solde Net des OD].
+                — Le bloc supérieur classe le [KEY: Top 5] des motifs de sorties manuelles (Dépôt Banque / Coffre, Achat de fournitures, Prélèvement Direction...) avec barre de progression relative.
+                — Le bouton [BTN: Afficher ouvertures 0€] permet d'afficher ou de masquer à la demande les ouvertures manuelles flash (audit à 0,00 €) sans polluer les totaux financiers.
                 [CLEAR]
                 `
         },
@@ -466,6 +467,7 @@ export default {
                 Regroupe les événements par session de panier (UUID unique). Chaque carte parent affiche l'horodatage, le vendeur, le poste de caisse, le badge de risque global de la session (calculé selon la pire anomalie de la séquence) et l'impact financier total de la perte. Cliquer sur la carte déroule l'historique des retouches.
                 [ST]2. Mode Liste (Tableau triable) :
                 Affiche la totalité des lignes de log à plat. Permet de trier en un clic par date, vendeur, type d'action, libellé d'article ou impact financier.
+                [NOTE]Actions Caisse et Codes Promo : Les événements [KEY: Action Caisse] et [KEY: Code Promo] apparaissent dans le journal pour une traçabilité complète, et les articles passés en offert via une action caisse autorisée ne déclenchent pas de fausse alerte anti-fraude.
 
                 [T]Outils d'inspection approfondie & Boîte Noire
                 — [BTN: Voir la séquence globale] : Ouvre la boîte noire séquentielle d'une session pour retracer seconde par seconde le fil exact des actions de caisse (ajouts, modifications de quantités/prix, ouvertures de paiement, annulations) avec les vrais montants nets remisés et le détail des règlements de la vente finalisée.

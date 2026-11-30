@@ -81,6 +81,7 @@ export default {
                 Si un établissement possède des contraintes physiques particulières (écran panoramique ou assortiment réduit) :
                 — Sélectionnez le magasin dans le sélecteur pour lui attribuer une disposition tactile sur-mesure.
                 — Le bouton [BTN: Importer de la caisse] permet également de rapatrier la disposition personnalisée d'un magasin pilote pour la dupliquer sur les autres caisses du réseau.
+                — [KEY: Touches Actions Caisse (⚡)] : Les raccourcis d'actions rapides étant propres à chaque magasin, ils restent visibles sur l'aperçu du clavier Cloud (avec leur icône ⚡), mais sont automatiquement exclus lors d'une copie de maquette d'un site vers un autre.
                 — Pour le détail complet de la personnalisation des touches, consultez le chapitre [LINK: TERMINAL_VENTE#personnalisation-clavier-tactile | Terminal de Vente & Encaissements].
                 [CLEAR]
                 `
@@ -183,7 +184,7 @@ export default {
 
                 [📸 cloud_audit_paniers_dashboard.jpg | xl]
                 [T]Supervision consolidée et temps réel
-                Contrairement à la caisse qui limite l'audit à son propre historique, la console Cloud agglomère les événements de tous vos points de vente :
+                Contrairement à la caisse qui limite l'audit à son propre historique, la console Cloud agglomère les événements de tous vos points de vente (y compris les [KEY: Actions Caisse] et [KEY: Codes Promo] appliqués en magasin) :
                 — [KEY: Sélecteur de Magasin] : Filtrez instantanément les événements suspects d'une succursale spécifique ou affichez la vue « Réseau (Tous) » pour auditer l'ensemble du parc.
                 — [KEY: Remontée immédiate] : Les logs sont transmis au Cloud toutes les 5 minutes. Une anomalie survenue en boutique est quasiment visible en direct par la direction.
 

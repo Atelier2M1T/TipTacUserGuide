@@ -190,12 +190,18 @@ export default {
                 [T]Remises manuelles à la ligne 
                 Cliquez sur la colonne « Remise » d'un produit pour appliquer un geste commercial en pourcentage (-10 %), un montant fixe (-2,00 €) ou déclarer la ligne en produit offert. [PERM: Manager] [PERM: ADMIN] Cette manipulation requiert une permission pour les vendeurs ou la saisie du code PIN d'un Manager ou Admin. 
                 [📸 caisse_modification_remise.jpg]
+                [T]Bouton Actions : Actions rapides, Codes Promo et Remise globale (€ / %)
+                Dans le cockpit de caisse, le bouton [BTN: Actions] remplace l'ancien bouton de remise et ouvre la modale unifiée [KEY: Actions & Remises] :
+                — [KEY: Actions Caisse rapides] : Déclenchent en un clic les boutons configurés par le manager (ex : « Bon anniversaire -7 € », « Date courte -30% », « Article offert », « Arrondi commercial », « Emballage cadeau »). Ce bouton est déverrouillé pour les vendeurs dès qu'au moins une action leur est autorisée ou que les promotions sont actives.
+                — [KEY: Ciblage d'une ligne au clic] : Cliquez sur n'importe quelle ligne du panier pour la sélectionner (mise en surbrillance) avant de déclencher une action ligne ; sans sélection explicite, l'action cible automatiquement la dernière ligne éligible scannée.
+                — [KEY: Saisie d'un Code Promo en caisse] : Saisissez directement un code promotionnel configuré pour le magasin ou omnicanal (ex : « ANNIV7 ») pour débloquer l'offre associée sur le ticket.
+                — [KEY: Remise globale manuelle (% ou € fixe)] : Applique une remise sur l'ensemble du panier en pourcentage ou en montant fixe en euros (toujours protégée par la permission de remise manuelle).
                 [T]Règle d'arbitrage automatique (« Le meilleur l'emporte ») 
                 Si un client bénéficie d'une remise contractuelle permanente sur son profil (ex : tarif Comité d'Entreprise à -10 %), le moteur de calcul compare systématiquement le gain de cette remise globale avec le cumul des promotions en rayon. Le logiciel retient automatiquement la formule la plus avantageuse pour l'acheteur, sans jamais autoriser de sur-cumul non maîtrisé. 
                 [T]Remises de panier par paliers et tranches 
                 Si une opération promotionnelle globale est programmée (ex : « 10 € offerts par tranche de 50 € d'achat »), le montant de l'avantage est automatiquement calculé sur le total brut du ticket et redistribué au prorata de chaque ligne pour assurer une ventilation de TVA fiscale irréprochable. 
                 [T]Suspension et reprise de tickets 
-                Si un client a oublié son moyen de paiement ou souhaite retourner chercher un produit en rayon, appuyez sur la touche [KEY: /] ou sur le bouton [BTN: Attente]. Le panier en cours, le client associé et les remises calculées sont scellés et enregistrés dans la mémoire locale sécurisée de la caisse. Vous pouvez encaisser les clients suivants sans délai. La modale des tickets en attente permet de reprendre le panier d'un clic dès le retour du client ; si un nouveau panier était déjà engagé au moment de la reprise, ce dernier est automatiquement mis en attente à son tour pour ne rien perdre. 
+                Si un client a oublié son moyen de paiement ou souhaite retourner chercher un produit en rayon, appuyez sur la touche [KEY: /] ou sur le bouton [BTN: Attente]. Le panier en cours, le client associé, les remises calculées (en % comme en €), les actions panier et le code promo éventuellement saisi sont scellés et enregistrés dans la mémoire locale sécurisée de la caisse. Vous pouvez encaisser les clients suivants sans délai. La modale des tickets en attente permet de reprendre le panier d'un clic dès le retour du client ; si un nouveau panier était déjà engagé au moment de la reprise, ce dernier est automatiquement mis en attente à son tour pour ne rien perdre. 
                 [📸 caisse_ticket_attente.jpg, caisse_boutons_attente.jpg | h=160]
             `
         },
@@ -394,8 +400,8 @@ export default {
                 — Dimensions de la grille de 2x2 jusqu'à 15x15 cases : Adaptez le nombre de lignes et de colonnes à votre écran. Vous pouvez par exemple créer une grille serrée de 8x6 cases pour les petits articles de confiserie, et une grille aérée de 4x3 grosses touches pour les boissons à fort débit. 
                 — Réorganisation des onglets : En mode édition, glissez-déposez simplement un onglet horizontalement vers la gauche ou la droite pour changer son ordre d'affichage.[CLEAR] 
                 
-                [T]Configuration d'une touche : Les 3 modes d'action 
-                En mode édition, touchez n'importe quelle case vide (marquée d'un « + ») pour lui attribuer un comportement parmi 3 univers : 
+                [T]Configuration d'une touche : Les 4 modes d'action 
+                En mode édition, touchez n'importe quelle case vide (marquée d'un « + ») pour lui attribuer un comportement parmi 4 univers : 
                 [ST]1. Un ou des articles (« PRODUIT ») :
                 Recherchez un produit par son nom, sa référence interne ou son code-barres. Le sélecteur affiche le prix, le niveau de stock en temps réel et un globe si le produit est publié sur le Web. 
                 [TIP]Liaison directe : Cliquez sur [BTN: Lier direct] pour affecter immédiatement l'article à la touche. 
@@ -406,6 +412,8 @@ export default {
                 [📸 caisse_key_action_picker_dossier.jpg | lg ]
                 [ST]3. Navigation :
                 Choisissez un autre onglet parmi la liste proposée. La touche servira de passerelle directe pour basculer sur l'onglet sélectionné d'une seule frappe. 
+                [ST]4. Actions caisse :
+                Épinglez en 1 appui n'importe quelle [LINK: PARAMETRES_MAGASIN#actions-caisse-rapides | Action Caisse rapide] créée par un responsable (ex : « Bon anniversaire -7 € », « Date courte -30% »). Ces touches sont immédiatement reconnaissables sur le clavier grâce à leur icône éclair (⚡) et n'affichent pas de badge de prix. 
                 
                 [T]Studio de personnalisation visuelle d'une touche 
                 Touchez une case déjà configurée pour ouvrir l'éditeur latéral complet à droite de l'écran : 
@@ -480,7 +488,7 @@ export default {
                 TipTac intègre des mécanismes de contrôle rigoureux pour sécuriser les manipulations au comptoir, prévenir les erreurs de saisie et garantir la traçabilité des annulations de ventes.
 
                 [T]Traçabilité et Audit des lignes
-                Toute action qui diminue le total du panier (suppression d'un article, remise manuelle, baisse de prix ou de quantité) est consignée dans le journal d'Audit Anti-Fraude du magasin.
+                Toute action qui diminue le total du panier (suppression d'un article, remise manuelle, baisse de prix ou de quantité), ainsi que chaque [KEY: Action Caisse] déclenchée ou [KEY: Code Promo] saisi au comptoir, est consignée dans le journal d'Audit Anti-Fraude du magasin (avec son libellé, son impact financier et l'éventuelle mention de justificatif papier).
                 Le système classe automatiquement chaque événement de caisse selon 4 niveaux de risque (Routine, Faible, Modéré, Élevé) en analysant son contexte :
                 — Routine (Vert) : La correction d'une erreur de décimale évidente (ex. 105,00 € corrigé en 10,50 €) ou l'ajustement du montant d'un article à prix libre ne déclenche aucune alerte, même si l'écran d'encaissement a déjà été ouvert.
                 — Faible à Modéré (Bleu/Orange) : Les retouches classiques, les remises manuelles ou les vidages complets de panier survenant avant la phase de paiement sont isolés mais considérés comme des ajustements standards.

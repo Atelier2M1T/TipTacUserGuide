@@ -31,7 +31,7 @@ export default {
                 [T]Canaux de diffusion et codes promotionnels
                 Lors de la création manuelle (bouton [BTN: Nouvelle Opération]), vous choisissez l'environnement d'application :
                 — [KEY: Omnicanal] : Valable simultanément sur vos caisses tactiles de magasin et sur votre site e-commerce.
-                — [KEY: Magasin Seul] : L'offre s'applique automatiquement dès qu'un article éligible est scanné en caisse. Le champ de code promo est alors automatiquement désactivé car la caisse tactile n'exige aucune saisie de code pour appliquer une promotion.
+                — [KEY: Magasin Seul] : L'offre s'applique automatiquement dès qu'un article éligible est scanné en caisse, ou uniquement après saisie d'un [KEY: Code Promo] facultatif depuis le bouton [BTN: Actions] du cockpit si vous souhaitez restreindre l'avantage à un code (ex : « ANNIV7 »).
                 — [KEY: Web Seul] : L'offre est restreinte à votre boutique en ligne. Vous pouvez y renseigner un [KEY: Code Restrictif] (ex : « HIVER2026 ») que l'acheteur devra obligatoirement taper dans son panier d'achat pour débloquer l'avantage.
                 [CLEAR]
                 
@@ -89,10 +89,10 @@ export default {
                 Multiplie les points acquis par le client sur les produits ciblés (ex : Points x2 sur tout le rayon Animalerie).
                 
                 [ST][ICON: Gift | 14 | text-teal-600] Cashback en Bon d'Achat différé :
-                Calcule un pourcentage sur le montant dépensé pour éditer un bon d'achat lors de la clôture du ticket, incitant l'acheteur à revenir pour sa prochaine visite.
+                Calcule un pourcentage sur le montant dépensé pour éditer un bon d'achat lors de la clôture du ticket, incitant l'acheteur à revenir pour sa prochaine visite. Le bon est généré et imprimé sur le ticket même sans client identifié, sauf si vous cochez l'option [KEY: Client identifié obligatoire].
                 
                 [ST][ICON: Star | 14 | text-teal-600] Cashback converti en Points de Fidélité :
-                Transforme une fraction de la somme dépensée en points supplémentaires crédités directement sur le compte de l'acheteur.
+                Transforme une fraction de la somme dépensée en points supplémentaires crédités directement sur le compte de l'acheteur (client identifié requis).
 
                 [ST][ICON: Gift | 14 | text-teal-600] Bon d'achat différé (€) sur sélection ou panier :
                 Édite automatiquement un bon d'achat lors de la clôture du ticket si le client atteint un seuil précis (en montant ou en quantité) sur une sélection d'articles ou sur tout le panier. Vous paramétrez à l'avance les restrictions du futur bon (valable du X au Y, uniquement sur un rayon précis, avec un minimum d'achat). Idéal pour la fidélisation ciblée (ex: « 5 € offerts dès 25 € d'achat, valables le mois prochain sur le rayon Sapins »).

@@ -496,6 +496,42 @@ export default {
                 Destiné aux commerces passant d'une caisse autonome (Starter) à un abonnement Cloud supérieur. Cette action marque l'intégralité de votre historique depuis le tout premier jour d'activité pour l'injecter d'un bloc sur les serveurs sécurisés TipTac.
                 [CLEAR]
                 `
+        },
+        {
+            id: "actions-caisse-rapides",
+            title: "11. Actions Caisse rapides, remises encadrées et justificatifs papier",
+            content:
+                `
+                Accessible dans [KEY: Paramètres → Vente & Expérience → Actions Caisse] sur toutes les formules (y compris Starter), ce module permet aux [PERM: Manager] et [PERM: Admin] de créer des boutons d'action sur mesure utilisables directement au comptoir.
+
+                [T]Modèles prêts en 1 clic et types d'actions disponibles
+                Pour démarrer immédiatement, 8 modèles préconfigurés sont proposés en un clic (modifiables à volonté) :
+                — [KEY: Bon anniversaire -7 €] : Déduit 7,00 € sur le total du panier avec rappel de conservation du justificatif papier.
+                — [KEY: Date courte -30%] : Applique -30 % sur un article à date courte (avec restriction de rayon possible).
+                — [KEY: Article offert] : Passe un article à 0,00 € de manière encadrée et tracée.
+                — [KEY: Arrondi commercial] : Arrondit le total du ticket à l'euro inférieur dans la limite d'un plafond maximal paramétrable (ex : 1,00 € max).
+                — [KEY: Remise personnel -10%] : Applique une remise globale en pourcentage sur le panier.
+                — [KEY: Note « Emballage cadeau »] : Ajoute une consigne rapide sur la ligne sélectionnée (sans impact sur le prix).
+                — [KEY: Répéter dernier (+1)] et [KEY: Supprimer dernier] : Accélèrent la frappe au comptoir.
+
+                Trois familles d'actions coexistent :
+                1. [ST]Actions sur ligne (% / € / Offert / Note rapide) :
+                Ciblent l'article sélectionné au clic dans le panier ou, à défaut, la dernière ligne éligible scannée.
+                2. [ST]Actions sur panier (-€ fixe / -% / Arrondi commercial) :
+                S'appliquent sur le total du ticket et sont ventilées automatiquement au prorata de chaque taux de TVA pour une conformité fiscale NF525 irréprochable, avec plancher garanti à 0,00 € (jamais de ticket négatif).
+                3. [ST]Actions de productivité :
+                Dupliquent ou suppriment rapidement la dernière ligne saisie.
+
+                [T]Garde-fous et délégation sécurisée aux vendeurs
+                Chaque action dispose de ses propres règles de sécurité, indépendamment du droit global de remise manuelle :
+                — [KEY: Autoriser les vendeurs] : Permet à un vendeur sans droit de remise libre d'utiliser cette action précise (et uniquement celle-ci).
+                — [KEY: Justificatif papier à conserver] : Affiche un rappel visuel en caisse lors de l'application et alimente un compteur dédié [KEY: PAPIER] sur le ticket Z de fin de journée pour faciliter le pointage physique dans le tiroir.
+                — [KEY: Restriction Famille / Catégorie] : Limite une action ligne à un ou plusieurs rayons précis (ex : rayon Frais uniquement pour « Date courte -30% »).
+                — [KEY: Minimum d'achat], [KEY: Max par ticket], [KEY: Cumulable avec promos] et [KEY: Plage de dates] : Encadrent l'usage de chaque bouton.
+                — [KEY: Ordre] : Détermine uniquement l'ordre d'affichage des boutons (les plus petits numéros apparaissent en premier dans le Back-Office, la modale [LINK: TERMINAL_VENTE#remises-promotions-attente | Actions & Remises] et le sélecteur de touches du [LINK: TERMINAL_VENTE#personnalisation-clavier-tactile | Clavier tactile]) sans modifier l'ordre de calcul.
+
+                [NOTE]Portée locale par magasin : Les Actions Caisse étant dédiées aux opérations de comptoir, elles sont configurées localement sur chaque magasin.
+                `
         }
     ]
 };

@@ -50,7 +50,11 @@ const RAW_SYNONYM_EXPANSIONS = {
     tpe: ['cb', 'bancaire', 'concert'],
     cb: ['tpe', 'bancaire', 'concert', 'carte'],
     z: ['cloture', 'fermeture', 'session'],
-    cloture: ['z', 'fermeture', 'session'],
+    x: ['lecture', 'intermediaire', 'provisoire', 'ticket', 'cloture'],
+    ticketx: ['x', 'lecture', 'intermediaire', 'provisoire'],
+    intermediaire: ['x', 'lecture', 'provisoire', 'ticket'],
+    provisoire: ['x', 'lecture', 'intermediaire', 'ticket'],
+    cloture: ['z', 'fermeture', 'session', 'x'],
     cloturer: ['z', 'fermeture', 'session'],
     casse: ['demarque', 'perte', 'perime'],
     demarque: ['casse', 'perte', 'vol', 'perime'],
@@ -63,7 +67,13 @@ const RAW_SYNONYM_EXPANSIONS = {
     raccourci: ['clavier', 'touche', 'pave'],
     imprimante: ['imprimer', 'ticket', 'thermique', 'etiquette'],
     imprimer: ['imprimante', 'ticket', 'thermique', 'etiquette'],
-    inventaire: ['stock', 'comptage', 'transfert']
+    inventaire: ['stock', 'comptage', 'transfert'],
+    action: ['remise', 'coupon', 'arrondi', 'offert', 'anniversaire'],
+    coupon: ['bon', 'promo', 'code', 'anniversaire', 'action'],
+    codepromo: ['promo', 'code', 'remise', 'coupon'],
+    cashback: ['bon', 'fidelite', 'cagnotte', 'promo'],
+    arrondi: ['action', 'remise', 'panier'],
+    anniversaire: ['bon', 'action', 'coupon']
 };
 
 const SYNONYM_MAP = new Map();

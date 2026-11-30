@@ -58,6 +58,8 @@ export default {
                 `
                 Le module des Archives Z recense l'intégralité des clôtures de fin de journée réalisées depuis la mise en service initiale du terminal de vente.
                 
+                [TIP]Lecture intermédiaire en direct (Ticket X) : En haut à droite de cet écran, le bouton [BTN: Éditer Ticket X (en cours)] vous permet de consulter et d'imprimer à tout moment l'état provisoire de la journée en cours sans la clôturer. Consultez le détail dans [LINK: SESSIONS_CLOTURES#ticket-x-lecture-intermediaire | Ticket X (Lecture intermédiaire)].
+                
                 [📸 compta_historique_z_tableau.jpg | lg]
                 [T]Consultation inaltérable et suivi des anomalies
                 Chaque ligne du tableau d'archive fournit une lecture claire et certifiée :
