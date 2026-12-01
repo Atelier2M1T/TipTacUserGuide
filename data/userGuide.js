@@ -17,11 +17,19 @@ export const USER_GUIDE_MANIFEST = {
     },
     TERMINAL_VENTE: {
         id: "TERMINAL_VENTE",
-        title: "Terminal de Vente & Encaissements",
+        title: "Vendre au Comptoir (Caisse)",
         category: "TipTacCaisse",
         iconName: "ShoppingCart",
         color: "text-amber-600",
         load: () => import('./userGuide/terminalVente.js')
+    },
+    CAISSE_AVANCEE: {
+        id: "CAISSE_AVANCEE",
+        title: "Devis, Retours, Clavier & Audit",
+        category: "TipTacCaisse",
+        iconName: "ClipboardList",
+        color: "text-teal-700",
+        load: () => import('./userGuide/caisseAvancee.js')
     },
     SESSIONS_CLOTURES: {
         id: "SESSIONS_CLOTURES",
@@ -49,11 +57,19 @@ export const USER_GUIDE_MANIFEST = {
     },
     PARAMETRES_MAGASIN: {
         id: "PARAMETRES_MAGASIN",
-        title: "Configuration Magasin & Impressions",
+        title: "Configuration & Règles Magasin",
         category: "TipTacCaisse",
         iconName: "Sliders",
         color: "text-teal-700",
         load: () => import('./userGuide/parametresMagasin.js')
+    },
+    MATERIEL_PERIPHERIQUES: {
+        id: "MATERIEL_PERIPHERIQUES",
+        title: "Matériel, Imprimantes, TPE & Balance",
+        category: "TipTacCaisse",
+        iconName: "Monitor",
+        color: "text-indigo-700",
+        load: () => import('./userGuide/materielPeripheriques.js')
     },
     MARKETING_PROMOTIONS: {
         id: "MARKETING_PROMOTIONS",
@@ -113,11 +129,19 @@ export const USER_GUIDE_MANIFEST = {
     },
     ANALYTICS_REPORTING: {
         id: "ANALYTICS_REPORTING",
-        title: "Statistiques & Pilotage Commercial",
+        title: "Tableaux de Bord & Pilotage Commercial",
         category: "TipTacCaisse",
         iconName: "BarChart3",
         color: "text-emerald-700",
         load: () => import('./userGuide/analyticsReporting.js')
+    },
+    RAPPORTS_EXPORTS: {
+        id: "RAPPORTS_EXPORTS",
+        title: "Trésorerie, Stocks & Audits Comptables",
+        category: "TipTacCaisse",
+        iconName: "Archive",
+        color: "text-slate-700",
+        load: () => import('./userGuide/rapportsExports.js')
     },
     TIPTAC_COMPANION: {
         id: "TIPTAC_COMPANION",
@@ -151,4 +175,40 @@ export const USER_GUIDE_MANIFEST = {
         color: "text-indigo-600",
         load: () => import('./userGuide/boutiqueWeb.js')
     }
+};
+
+/**
+ * Redirections transparentes suite au découpage des chapitres denses en V2.
+ * Préserve 100 % des anciens liens [LINK: CHAPITRE#article] et deep-links des applications hôtes.
+ */
+export const USER_GUIDE_ARTICLE_REDIRECTS = {
+    // Ex-TERMINAL_VENTE → CAISSE_AVANCEE
+    'devis-cartes-cadeaux-documents': 'CAISSE_AVANCEE',
+    'historique-retours-nf525': 'CAISSE_AVANCEE',
+    'personnalisation-clavier-tactile': 'CAISSE_AVANCEE',
+    'securite-audit-caisse': 'CAISSE_AVANCEE',
+
+    // Ex-PARAMETRES_MAGASIN → MATERIEL_PERIPHERIQUES
+    'parc-informatique-slots-materiel': 'MATERIEL_PERIPHERIQUES',
+    'imprimantes-tickets-escpos-pilotes': 'MATERIEL_PERIPHERIQUES',
+    'liaison-monetique-tpe-banque': 'MATERIEL_PERIPHERIQUES',
+    'studio-etiquettes-affiches-plv': 'MATERIEL_PERIPHERIQUES',
+    'synchronisation-cloud-maintenance-flux': 'MATERIEL_PERIPHERIQUES',
+
+    // Ex-ANALYTICS_REPORTING → RAPPORTS_EXPORTS
+    'recapitulatif-financier-reglements': 'RAPPORTS_EXPORTS',
+    'tresorerie-livre-caisse-mouvements': 'RAPPORTS_EXPORTS',
+    'suivi-avoirs-dette-client': 'RAPPORTS_EXPORTS',
+    'valorisation-stocks-alertes-penuries': 'RAPPORTS_EXPORTS',
+    'anomalies-inventaire-stocks-negatifs': 'RAPPORTS_EXPORTS',
+    'stocks-dormants-faible-rotation': 'RAPPORTS_EXPORTS',
+    'audit-securite-exceptions-caisse': 'RAPPORTS_EXPORTS',
+    'audit-lignes-paniers-antifraude': 'RAPPORTS_EXPORTS'
+};
+
+export const resolveGuideTarget = (tab, articleId = null) => {
+    if (articleId && USER_GUIDE_ARTICLE_REDIRECTS[articleId]) {
+        return { tab: USER_GUIDE_ARTICLE_REDIRECTS[articleId], articleId };
+    }
+    return { tab, articleId };
 };

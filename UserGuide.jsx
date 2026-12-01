@@ -11,8 +11,9 @@ import {
     Wallet, PackageCheck, RotateCcw, PlusCircle, CalendarClock, Ticket, Phone, Wifi, WifiOff, Usb, Database, ShieldAlert,
     Sparkles, ArrowLeft, PanelLeftClose, PanelLeftOpen, ZoomIn
 } from 'lucide-react';
-import { USER_GUIDE_MANIFEST } from './data/userGuide';
+import { USER_GUIDE_MANIFEST, resolveGuideTarget } from './data/userGuide';
 import { searchGuide, getTopChunksForAi } from './searchEngine';
+import { GuideBlocksRenderer, ArticleMetaBar } from './components/GuideBlocksRenderer';
 
 const ICON_MAP = {
     Zap, Server, ShoppingCart, Archive, Shield, Settings, Sliders, Lock, Crown, Tag, ImageIcon,
@@ -257,12 +258,13 @@ export const UserGuide = ({
     onAskAi = null,
     userContext = null
 }) => {
-    const initialTab = USER_GUIDE_MANIFEST[defaultTab] ? defaultTab : 'TERMINAL_VENTE';
+    const resolvedInitial = resolveGuideTarget(defaultTab, defaultArticleId);
+    const initialTab = USER_GUIDE_MANIFEST[resolvedInitial.tab] ? resolvedInitial.tab : 'TERMINAL_VENTE';
 
     const [activeTab, setActiveTab] = useState(initialTab);
-    const [activeArticleId, setActiveArticleId] = useState(defaultArticleId);
+    const [activeArticleId, setActiveArticleId] = useState(resolvedInitial.articleId);
     const [pendingTarget, setPendingTarget] = useState(
-        defaultArticleId ? { articleId: defaultArticleId, sectionAnchor: null } : null
+        resolvedInitial.articleId ? { articleId: resolvedInitial.articleId, sectionAnchor: null } : null
     );
     const [highlightedAnchor, setHighlightedAnchor] = useState(null);
     const [navHistory, setNavHistory] = useState([]);
@@ -549,11 +551,12 @@ export const UserGuide = ({
         const handleNavigate = (e) => {
             const { targetId } = e.detail || {};
             if (!targetId) return;
-            const [chapter, article, anchor] = String(targetId).split('#');
-            if (chapter && USER_GUIDE_MANIFEST[chapter]) {
+            const [rawChapter, rawArticle, anchor] = String(targetId).split('#');
+            const resolved = resolveGuideTarget(rawChapter, rawArticle || null);
+            if (resolved.tab && USER_GUIDE_MANIFEST[resolved.tab]) {
                 navigateTo({
-                    tab: chapter,
-                    articleId: article || null,
+                    tab: resolved.tab,
+                    articleId: resolved.articleId || null,
                     sectionAnchor: anchor || null,
                     recordHistory: true
                 });
@@ -1171,23 +1174,35 @@ export const UserGuide = ({
                                     {currentSectionData.articles.map((art, idx) => {
                                         const articleKey = art.id || idx;
                                         const isCardHighlighted = highlightedAnchor === String(articleKey);
+                                        const isV2 = Array.isArray(art.blocks);
                                         return (
                                             <div
                                                 key={articleKey}
                                                 ref={(el) => { articleRefs.current[articleKey] = el; }}
-                                                className={`bg-white rounded-xl border p-5 sm:p-6 shadow-sm transition-all ${isCardHighlighted ? 'border-teal-400 ring-2 ring-teal-200' : 'border-gray-200 hover:border-gray-300'}`}
+                                                className={`bg-white rounded-2xl border p-5 sm:p-7 shadow-xs transition-all ${isCardHighlighted ? 'border-teal-400 ring-2 ring-teal-200' : 'border-slate-200/90 hover:border-slate-300'}`}
                                             >
-                                                <h4 className="text-base font-black text-gray-900 mb-4 pb-2 border-b border-gray-100 flex items-center justify-between gap-2">
+                                                <h4 className="text-lg font-black text-slate-900 mb-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2 tracking-tight">
                                                     <span>{art.title}</span>
-                                                    <span className="text-[10px] font-mono text-gray-400 shrink-0">#{(idx + 1).toString().padStart(2, '0')}</span>
+                                                    <span className="text-[11px] font-mono text-slate-400 shrink-0">#{(idx + 1).toString().padStart(2, '0')}</span>
                                                 </h4>
 
-                                                <FormattedGuideContent
-                                                    content={art.content}
-                                                    articleKey={articleKey}
-                                                    highlightedAnchor={highlightedAnchor}
-                                                    onImageClick={setLightboxImage}
-                                                />
+                                                {isV2 ? (
+                                                    <>
+                                                        <ArticleMetaBar meta={art.meta} />
+                                                        <GuideBlocksRenderer
+                                                            blocks={art.blocks}
+                                                            articleKey={articleKey}
+                                                            highlightedAnchor={highlightedAnchor}
+                                                        />
+                                                    </>
+                                                ) : (
+                                                    <FormattedGuideContent
+                                                        content={art.content}
+                                                        articleKey={articleKey}
+                                                        highlightedAnchor={highlightedAnchor}
+                                                        onImageClick={setLightboxImage}
+                                                    />
+                                                )}
                                             </div>
                                         );
                                     })}

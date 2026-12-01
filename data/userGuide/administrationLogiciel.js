@@ -7,200 +7,170 @@ export default {
     articles: [
         {
             id: "navigation-backoffice-scopes",
-            title: "1. Navigation dans le Back-Office et scopes de gestion",
-            content:
-                `
-                Le Back-Office d'administration regroupe tous les outils de pilotage stratégique, d'inventaire, de tarification et de gestion de votre établissement.
-                
-                Un rôle [PERM: Manager] ou [PERM: Admin] est requis pour naviguer librement dans la majorité des sections de configuration.
-                
-                [📸 admin_hub_scopes.jpg | right | xl]
-                [T]Architecture par univers étanches
-                Pour éviter la dispersion et adapter l'écran aux missions de chaque collaborateur, l'administration est scindée en 7 univers spécialisés accessibles directement depuis les tuiles de l'écran d'accueil :
-                — [KEY: PILOTAGE & STATS] : Pilotage commercial, comparaisons A/B et analyses de marges.
-                — [KEY: CATALOGUE & ARTICLES] : Gestion de la base articles, commandes d'achat fournisseurs et étiquettes linéaires.
-                — [KEY: STOCKS & INVENTAIRES] : Sessions d'inventaires, transferts entre magasins et registres de démarque.
-                — [KEY: CLIENTS & FIDÉLITÉ] : Annuaire CRM, historique des ventes et gestion du programme de fidélité.
-                — [KEY: MARKETING & PROMOS] : Création d'offres promotionnelles, campagnes SMS/email et générateur de bons.
-                — [KEY: LÉGAL & COMPTA] : Clôtures journalières Z scellées, hub comptable et exports de contrôle fiscal.
-                — [KEY: CONFIGURATION] : Configuration du magasin, imprimantes, TVA, matériel et équipe.
-                [CLEAR]
-                
-                [📸 admin_bandeau_actions_rapides.jpg | left | md]
-                [T]Boutons d'actions rapides prioritaires
-                En tête de menu latéral, chaque univers met en exergue des boutons d'action d'urgence contrastés :
-                — En Catalogue : [BTN: Créer un produit] (vert émeraude) et [BTN: Scan & Go] (bleu ciel).
-                — En Stocks : [BTN: Saisie Démarque] (orange) pour sortir immédiatement un article cassé sans chercher dans tout l'annuaire.
-                — En Marketing : [BTN: Nouvelle Promo] (rose) et [BTN: Nouvelle Campagne] (violet).
-                [CLEAR]
-                
-                [T]Protection par rôle et alertes d'accès restreint
-                Lorsqu'un collaborateur connecté tente d'accéder à une section non couverte par son profil, TipTac bloque l'ouverture et affiche un bandeau rouge contrasté : « Accès Restreint : Vos permissions d'utilisateur ne vous permettent pas d'ouvrir ce sous-menu ».
-                Les fonctionnalités non incluses dans votre formule d'abonnement portent quant à elles une icône [ICON: Lock | 16 | text-orange-500] signalant le palier d'option requis.
-                
-                [TIP]Confort d'affichage : Vous pouvez réduire la barre latérale grâce au bouton [BTN: Réduire] en bas à gauche pour maximiser l'espace de consultation des tableaux de données. Utilisez les raccourcis [KEY: Ctrl + +] et [KEY: Ctrl + -] ou [KEY: Ctrl] et la molette de la souris pour ajuster le niveau de zoom global de l'interface.
-                `
+            title: "1. Navigation dans le Back-Office et univers de gestion",
+            meta: {
+                roles: ["Manager", "Admin"],
+                path: "Écran d'accueil (Hub) → 7 univers d'administration"
+            },
+            blocks: [
+                {
+                    type: "intro",
+                    text: "Pour éviter la dispersion, le Back-Office est découpé en 7 univers étanches accessibles depuis le Hub, chacun doté de ses propres raccourcis d'urgence en haut de menu."
+                },
+                {
+                    type: "cards",
+                    columns: 2,
+                    items: [
+                        {
+                            icon: "Layout",
+                            title: "Les 7 univers du Back-Office",
+                            text: "Accès direct par mission :",
+                            bullets: [
+                                "**Pilotage & Stats** : KPIs, marges, comparateur A/B et audits.",
+                                "**Catalogue & Articles** : fiches, achats fournisseurs, étiquettes.",
+                                "**Stocks & Inventaires** : inventaires, transferts, démarque.",
+                                "**Clients & Fidélité** : CRM, historique, B2B et règles fidélité.",
+                                "**Marketing & Promos** : offres, campagnes SMS/e-mail, bons.",
+                                "**Légal & Compta** : clôtures Z, hub comptable, DGFIP.",
+                                "**Configuration** : magasin, matériel, TVA et équipe."
+                            ]
+                        },
+                        {
+                            icon: "Zap",
+                            title: "Actions rapides & sécurité",
+                            text: "Des boutons prioritaires apparaissent en haut de chaque univers (*Créer un produit*, *Scan & Go*, *Saisie Démarque*, *Nouvelle Promo*).",
+                            bullets: [
+                                "**Accès restreint** : bandeau rouge si le rôle ne couvre pas un sous-menu.",
+                                "**Option forfait** : cadenas orange [ICON: Lock | 13 | text-orange-500] si un palier supérieur est requis.",
+                                "**Confort écran** : bouton [BTN: Réduire] en bas à gauche + zoom [KEY: Ctrl + +] / [KEY: Ctrl + -]."
+                            ]
+                        }
+                    ]
+                }
+            ]
         },
         {
             id: "gestion-equipe-collaborateurs",
-            title: "2. Annuaire de l'équipe, création et modification de fiches",
-            content:
-                `
-                Le module « Équipe & Droits » (accessible dans la section Paramètres) centralise la création, le paramétrage et la désactivation de tous les profils ayant accès aux caisses ou au Back-Office.
-                
-                [📸 admin_users_liste_filtres.jpg | lg | left ]
-                [T]Consultation et tri de l'équipe
-                La colonne de gauche liste l'ensemble des membres déclarés :
-                [ST][ICON: Shield | 20] Filtrage rapide par rôle :
-                Quatre boutons permettent d'isoler en un clic les [BTN: Administrateurs], [BTN: Managers], [BTN: Préparateurs] ou [BTN: Vendeurs].
-                [ST][ICON: ArrowUpDown | 20] Tri et visibilité :
-                Le bouton alphabétique inverse l'ordre de présentation (A-Z ou Z-A). L'icône en forme d'œil permet d'afficher ou masquer les anciens salariés dont les accès ont été suspendus.
-                [CLEAR]
-
-                [📸 admin_user_fiche_edition.jpg | right | lg]
-                [T]Création et paramétrage d'un compte
-                Cliquez sur le bouton [BTN: Nouveau Collaborateur] en haut à droite :
-                — Saisissez obligatoirement le [KEY: Prénom] et le [KEY: Nom de famille] du collaborateur.
-                — Renseignez le [KEY: Téléphone mobile] (numéro français normalisé à 10 chiffres pour le suivi et les alertes) et son [KEY: Email professionnel].
-                — Choisissez le [KEY: Rôle Principal] : ce choix applique instantanément la grille de permissions standard recommandée pour sa fonction.
-                [CLEAR]
-                
-                [T]Règles strictes sur le Code PIN ou Badge
-                Le mot de passe de caisse doit comporter entre [KEY: 4 et 8 chiffres] :
-                — Pour un nouveau profil, la saisie du code est obligatoire.
-                — Lors de la modification d'un compte existant, laissez le champ vide pour conserver le code actuel sans le réécrire (mention « •••• (Inchangé) »).
-                
-                [WARNING]Unicité obligatoire des codes PIN : Deux collaborateurs ne peuvent pas partager le même code PIN. Si vous tapez une combinaison déjà attribuée, le logiciel bloque la validation avec le message d'alerte : « Ce code pin n'est pas autorisé. Veuillez en choisir un autre ».
-                
-                [T]Désactivation sans rupture de traçabilité
-                Conformément aux exigences légales NF525, TipTac ne détruit jamais définitivement un compte utilisateur ayant déjà conclu des ventes ou signé des mouvements de tiroir.
-                Cliquez sur l'icône de corbeille rouge pour [BTN: Désactiver le compte] : ses accès à la caisse sont instantanément révoqués, mais son nom reste gravé dans l'historique comptable et sur les duplicatas de tickets fiscaux.
-                `
+            title: "2. Annuaire de l'équipe, création et désactivation de fiches",
+            meta: {
+                roles: ["Admin", "Manager"],
+                path: "Paramètres → Équipe & Droits"
+            },
+            blocks: [
+                {
+                    type: "intro",
+                    text: "Créez, filtrez et désactivez les comptes de vos collaborateurs tout en respectant l'inaltérabilité de l'historique comptable NF525."
+                },
+                {
+                    type: "list",
+                    items: [
+                        { label: "Filtres & visibilité :", text: "Isolez en 1 clic les [BTN: Administrateurs], [BTN: Managers], [BTN: Préparateurs] ou [BTN: Vendeurs], triez A–Z / Z–A et affichez/masquez les anciens salariés via l'icône œil." },
+                        { label: "Création ([BTN: Nouveau Collaborateur]) :", text: "Renseignez **Prénom**, **Nom**, **Téléphone mobile** (10 chiffres), **Email** et **Rôle Principal** (qui pré-remplit la grille de permissions recommandée)." },
+                        { label: "Code PIN / Badge (4 à 8 chiffres) :", text: "Obligatoire à la création ; laissé vide lors d'une modification pour conserver le code actuel (`•••• Inchangé`). **Unicité stricte** : deux collaborateurs ne peuvent jamais partager le même PIN." },
+                        { label: "Désactivation NF525 :", text: "Un compte ayant déjà encaissé n'est jamais détruit : [BTN: Désactiver le compte] révoque immédiatement ses accès tout en préservant son nom dans l'historique fiscal." }
+                    ]
+                }
+            ]
         },
         {
             id: "matrice-roles-droits",
             title: "3. Les 4 rôles fondamentaux et attributions par défaut",
-            content:
-                `
-                TipTac articule sa sécurité autour de 4 rôles aux responsabilités bien délimitées :
-                
-                [T]1. ADMINISTRATEUR (Super-Utilisateur)
-                Réservé à la direction ou au propriétaire du commerce :
-                — Dispose des pleins pouvoirs sans aucune restriction sur tous les modules.
-                — Seul profil autorisé à modifier la fiscalité (TVA), la configuration de l'entreprise, les comptes bancaires et les paramètres sensibles.
-                — Accès exclusif aux archives légales NF525 et aux fichiers d'audit DGFIP.
-                [TIP]Protection du Compte Principal : Le tout premier compte administrateur créé lors de l'installation (identifiant n°1) est blindé : il ne peut être ni supprimé, ni désactivé, ni rétrogradé.
-                
-                [T]2. MANAGER (Boutique & Équipe)
-                Destiné aux responsables de magasin, chefs de rayon et adjoints :
-                — Encaissement complet, retours d'articles, saisie de démarque et remises manuelles au comptoir.
-                — Autorisé à exécuter la clôture journalière Z, à forcer la fermeture des postes oubliés et à consulter les duplicatas.
-                — Pilotage des stocks, commandes d'achat fournisseurs et ajustement manuel des points de fidélité clients.
-                — Accès restreint : par défaut, il ne peut pas modifier la fiscalité globale ni extraire les contrôles fiscaux d'audit brut, sauf si une permission est accordée.
-                
-                [T]3. PRÉPARATEUR (Web, Stocks & Logistique)
-                Profil taillé pour le personnel de réserve, de quai ou d'inventaire :
-                — Spécifiquement orienté sur le traitement des commandes Click & Collect sur caisse et sur l'application mobile (picking).
-                — Accès aux modules de comptage d'inventaire, transferts entre magasins et déclaration de casse/démarque.
-                — Verrouillage strict : interdiction formelle d'encaisser, d'ouvrir le tiroir, de faire des remises ou de consulter les fiches clients et les statistiques financières.
-                
-                [T]4. VENDEUR (Comptoir & Caisse tactile)
-                Profil standard des équipiers de vente :
-                — Centré sur la saisie des articles, l'identification des clients et l'encaissement des paiements.
-                — Peut ouvrir le tiroir-caisse pour rendre la monnaie lors d'une vente.
-                — Verrouillage strict : les remises manuelles, retours d'articles, démarques, modifications de disposition de clavier et l'impression du Z lui sont interdits par défaut sans intervention d'un responsable.
-                `
+            meta: {
+                path: "Paramètres → Équipe & Droits → Rôle Principal"
+            },
+            blocks: [
+                {
+                    type: "intro",
+                    text: "TipTac articule sa sécurité autour de 4 rôles métiers. Cliquez sur chaque rôle ci-dessous pour consulter sa grille d'autorisations par défaut."
+                },
+                {
+                    type: "widget",
+                    name: "roles-matrix",
+                    caption: "Chaque autorisation reste personnalisable individuellement sur la fiche du collaborateur."
+                },
+                {
+                    type: "callout",
+                    variant: "tip",
+                    title: "Protection du Compte Administrateur Principal",
+                    text: "Le tout premier compte administrateur créé lors de l'installation (identifiant n°1) est blindé : il ne peut être ni supprimé, ni désactivé, ni rétrogradé."
+                }
+            ]
         },
         {
             id: "personnalisation-permissions-fines",
-            title: "4. Personnalisation des permissions fines",
-            content:
-                `
-                Bien que chaque rôle applique une configuration automatique, TipTac permet d'ajuster individuellement chaque droit d'accès pour chaque membre de l'équipe.
-                
-                La fiche d'édition détaille les autorisations en 4 blocs ergonomiques :
-                
-                [📸 admin_permissions_acces_modules.jpg | lg]
-                [T]1. Accès aux Modules du Back-Office
-                Définissez les univers d'administration que le collaborateur peut ouvrir depuis l'écran d'accueil :
-                — [KEY: Catalogue & Achats] : Consultation de la base produits et création de commandes d'approvisionnement.
-                — [KEY: Clients] : Recherche et consultation de l'annuaire CRM.
-                — [KEY: Marketing] : Création d'offres promotionnelles et de campagnes.
-                — [KEY: Rapports & Stats] : Consultation des indicateurs de vente et de fréquentation.
-                
-                [📸 admin_permissions_interrupteurs_caisse.jpg | right | lg]
-                [T]2. Opérations de Caisse Tactile
-                Chaque interrupteur débloque ou verrouille une action précise au comptoir :
-                — [BTN: Encaisser les clients] : Accès direct au terminal de vente.
-                — [BTN: Retours & Annulations] : Droit d'enregistrer la reprise d'un article en négatif ou de rembourser un achat.
-                — [BTN: Ouvrir le tiroir-caisse] : Autorise l'ouverture manuelle hors-vente et la saisie de sorties/entrées de caisse.
-                — [BTN: Remises manuelles] : Permet de forcer un tarif ou d'accorder un pourcentage de geste commercial.
-                — [BTN: Saisir une démarque / casse] : Autorise la sortie de stock d'articles abîmés ou périmés.
-                — [BTN: Modifier le clavier] : Donne accès au mode édition (liseré orange) pour réagencer les touches.
-                — [BTN: Clôture journalière (Z)] : Autorise la génération et l'impression du Z fiscal de fin de journée.
-                — [BTN: Associer un client a posteriori] : Permet de rattacher un ticket déjà scellé à une fiche client oubliée.
-                [CLEAR]
-                
-                [📸 admin_permissions_logistique_web.jpg | right | md]
-                [T]3. Logistique, E-commerce et Mobile
-                Pilotez les missions de réserve et de Click & Collect :
-                — [KEY: Commandes Web (préparer)] : Réceptionner et badger les articles commandés en ligne.
-                — [KEY: Commandes Web (valider)] : Statuer sur les litiges ou valider l'expédition.
-                — [KEY: Picking & Inventaires] : Utiliser les fonctions de scan et de comptage sur terminal mobile.
-                — [KEY: Commandes & Gestion Fournisseurs] : Passer les commandes de réassort.
-                [CLEAR]
-                
-                [T]4. Conformité Légale NF525 (Zone Rouge)
-                Ce pavé protège les données fiscales les plus sensibles de l'entreprise :
-                Il regroupe les droits de téléchargement des [BTN: Archives Fiscales], l'accès aux [BTN: Exports Comptables FEC] et les outils de [BTN: Contrôle DGFIP]. 
-                Pour des raisons de conformité, ces cases sont verrouillées en gris pour les vendeurs et préparateurs.
-
-                [T]5. Facturation B2B & Encours Clients
-                Quatre autorisations dédiées encadrent les opérations de crédit et de facturation professionnelle :
-                — [KEY: Gestion crédit & comptes B2B] : Autorise l'activation du paiement en compte, le réglage des plafonds d'encours, le blocage/déblocage de comptes et les tarifs B2B sur les fiches clients.
-                — [KEY: Déblocage dépassement plafond B2B] : Permet d'autoriser ponctuellement par code PIN une vente [KEY: EN_COMPTE] ou un BL dépassant le plafond autorisé.
-                — [KEY: Facturation B2B & Avoirs] : Donne accès à la création de brouillons, à l'émission définitive des factures ([KEY: FAC-YYYY-XXXX]) et à la génération d'avoirs ([KEY: AVO-YYYY-XXXX]).
-                — [KEY: Règlements B2B & Lettrage] : Autorise l'enregistrement des règlements Back-Office et comptoir, le lettrage multi-factures et l'annulation/rejet d'un règlement impayé.
-                
-                [T]Validation des modifications
-                Dès que vous modifiez un champ ou un interrupteur, le bouton flottant en haut à droite s'illumine en vert foncé avec la mention [BTN: Enregistrer le profil]. 
-                Cliquez dessus pour sauvegarder : les nouveaux droits prennent effet immédiatement sur tous les écrans sans redémarrer le logiciel.
-                [CLEAR]
-                `
+            title: "4. Personnalisation des permissions fines par collaborateur",
+            meta: {
+                roles: ["Admin", "Manager"],
+                path: "Équipe & Droits → Fiche Collaborateur → 5 blocs d'interrupteurs"
+            },
+            blocks: [
+                {
+                    type: "intro",
+                    text: "Chaque fiche permet d'ajuster finement les droits d'un salarié au-delà de son rôle par défaut. Les changements prennent effet immédiatement dès le clic sur [BTN: Enregistrer le profil], sans redémarrer."
+                },
+                {
+                    type: "cards",
+                    columns: 2,
+                    items: [
+                        {
+                            icon: "Layout",
+                            badge: "Bloc 1",
+                            title: "Accès Modules Back-Office",
+                            text: "Activez au choix : **Catalogue & Achats**, **Clients (CRM)**, **Marketing** et **Rapports & Stats**."
+                        },
+                        {
+                            icon: "ShoppingCart",
+                            badge: "Bloc 2",
+                            title: "Opérations de Caisse Tactile",
+                            text: "Encaisser, Retours & Annulations, Ouvrir le tiroir hors-vente, Remises manuelles, Démarque/Casse, Modifier le clavier, Clôture Z et Rattacher un client a posteriori."
+                        },
+                        {
+                            icon: "Truck",
+                            badge: "Bloc 3",
+                            title: "Logistique, Web & Mobile",
+                            text: "Préparer les commandes Web, Valider les litiges/expéditions, Picking & Inventaires sur mobile, Gestion & commandes fournisseurs."
+                        },
+                        {
+                            icon: "Briefcase",
+                            badge: "Bloc 4 & 5",
+                            title: "B2B & Conformité NF525",
+                            text: "4 droits **B2B** (crédit/plafonds, déblocage plafond par PIN, factures/avoirs, règlements/lettrage) et zone rouge **NF525** (Archives fiscales, FEC, Contrôle DGFIP — verrouillée pour vendeurs/préparateurs)."
+                        }
+                    ]
+                }
+            ]
         },
         {
             id: "securite-iam-passerelles-caisse",
-            title: "5. Sécurité, cryptographie des PIN et passerelles de supervision",
-            // 📸 admin_modal_pin_superviseur.jpg : Modale « Code Manager Requis » s'affichant en surimpression d'une action réservée sur la caisse tactile.
-            // 📸 admin_hachage_sha256_schema.jpg : Schéma explicatif du salage et hachage cryptographique SHA-256 scellant les codes en mémoire locale.
-            content:
-                `
-                Pour conjuguer fluidité au comptoir et protection financière absolue, TipTac intègre une passerelle de supervision dynamique.
-                
-                [📸 admin_bouton_grise_cadenas.jpg | right | sm]
-                [T]Verrouillage visuel et protection en caisse
-                Lorsqu'un collaborateur ne dispose pas d'une permission opérationnelle (comme accorder une remise manuelle, ouvrir le tiroir hors-vente, saisir une démarque ou éditer le clavier) :
-                — Le bouton correspondant sur l'écran tactile apparaît grisé avec une icône [ICON: Lock | 16 ].
-                — Tout clic sur une commande verrouillée bloque l'action et déclenche un message d'avertissement rouge (ex : « Permission requise : Appliquer des remises manuelles »).
-                [CLEAR]
-                
-                [📸 admin_relais_manager_f6.jpg | left | sm]
-                [T]Procédure de déblocage par relais manager (Touche F6)
-                Pour autoriser une opération exceptionnelle sans perdre la vente en cours :
-                1. Cliquez sur le bouton [BTN: Vendeur] ou appuyez sur la touche [KEY: F6].
-                2. Le manager ou responsable tape son code PIN ou scanne son badge sur le pavé.
-                3. L'action (remise, retour, etc.) devient immédiatement active.
-                4. Une fois l'opération validée, le caissier réutilise [KEY: F6] pour réassigner le ticket à son nom avant le règlement final.
-                [CLEAR]
-                
-                [T]Chiffrement inaltérable des codes (Salage SHA-256)
-                Pour respecter les exigences strictes de la norme NF525 et du RGPD, aucun mot de passe ni code secret n'est conservé en clair dans la machine :
-                — Dès qu'un code PIN est enregistré dans le formulaire, il est combiné avec une clé de salage de sécurité propre au système.
-                — L'ensemble est immédiatement chiffré selon l'algorithme cryptographique irréversible SHA-256.
-                — Même en cas de consultation directe de la base de données ou du disque dur, il est mathématiquement impossible de retrouver les codes secrets de votre personnel.
-                
-                [WARNING]Oubli de code PIN : En raison du chiffrement à sens unique, il est impossible de « révéler » un code oublié. Si un collaborateur égare sa combinaison, un administrateur doit simplement ouvrir sa fiche dans le Back-Office pour lui attribuer un nouveau code.
-                `
+            title: "5. Sécurité, chiffrement SHA-256 des PIN et relais manager (F6)",
+            meta: {
+                path: "Terminal Caisse → Touche [KEY: F6] • Chiffrement local SHA-256"
+            },
+            blocks: [
+                {
+                    type: "intro",
+                    text: "Les commandes non autorisées apparaissent grisées avec un cadenas sur la caisse. Une passerelle de relais rapide permet à un responsable d'intervenir sans interrompre la vente."
+                },
+                {
+                    type: "steps",
+                    items: [
+                        {
+                            title: "Relais manager sans perdre le panier ([KEY: F6])",
+                            text: "Appuyez sur [KEY: F6] (ou [BTN: Vendeur]), le manager tape son PIN ou scanne son badge : la remise ou le retour se débloque instantanément."
+                        },
+                        {
+                            title: "Réattribution au caissier",
+                            text: "Une fois l'opération validée, le caissier appuie à nouveau sur [KEY: F6] pour reprendre le ticket à son nom avant l'encaissement final."
+                        }
+                    ]
+                },
+                {
+                    type: "callout",
+                    variant: "warning",
+                    title: "Chiffrement irréversible (Salage SHA-256) & oubli de PIN",
+                    text: "Aucun code PIN n'est jamais stocké en clair (conformité NF525 / RGPD). En cas d'oubli, il est mathématiquement impossible de le « révéler » : un administrateur doit simplement ouvrir la fiche du collaborateur et lui définir un nouveau code."
+                }
+            ]
         }
     ]
 };

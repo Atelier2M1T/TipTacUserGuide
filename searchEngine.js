@@ -130,8 +130,36 @@ const processTerm = (term) => {
     return stemFr(term);
 };
 
+const extractBlockText = (block) => {
+    if (!block || typeof block !== 'object') return '';
+    const pieces = [];
+    if (block.title) pieces.push(block.title);
+    if (block.subtitle) pieces.push(block.subtitle);
+    if (block.text) pieces.push(block.text);
+    if (block.caption) pieces.push(block.caption);
+    if (block.label) pieces.push(block.label);
+    if (block.result) pieces.push(block.result);
+    if (Array.isArray(block.items)) {
+        block.items.forEach((it) => {
+            if (typeof it === 'string') pieces.push(it);
+            else if (it && typeof it === 'object') {
+                if (it.label) pieces.push(it.label);
+                if (it.title) pieces.push(it.title);
+                if (it.text) pieces.push(it.text);
+                if (Array.isArray(it.bullets)) pieces.push(...it.bullets);
+            }
+        });
+    }
+    if (Array.isArray(block.sequence)) {
+        block.sequence.forEach((s) => {
+            if (s?.value) pieces.push(s.value);
+        });
+    }
+    return stripMarkup(pieces.join(' ')).replace(/\*\*/g, '');
+};
+
 /**
- * Découpe un chapitre (articles [T] ou sections de raccourcis) en chunks indexables.
+ * Découpe un chapitre (articles V2 blocks, articles V1 [T] ou sections de raccourcis) en chunks indexables.
  */
 export const chunkChapterData = (chapterKey, manifest, data) => {
     const chunks = [];
@@ -142,6 +170,52 @@ export const chunkChapterData = (chapterKey, manifest, data) => {
         data.articles.forEach((art, idx) => {
             const articleId = art.id || idx;
             const articleTitle = art.title || `Article ${idx + 1}`;
+
+            // Format V2 : blocs structurés
+            if (Array.isArray(art.blocks)) {
+                let tIndex = 0;
+                let currentSectionTitle = '';
+                let currentSectionAnchor = null;
+                let currentTexts = [];
+
+                const flushChunk = (suffix) => {
+                    const cleanText = currentTexts.filter(Boolean).join(' ').trim();
+                    if (cleanText || currentSectionTitle) {
+                        chunks.push({
+                            id: `${chapterKey}::${articleId}::${suffix}`,
+                            chapterKey,
+                            chapterTitle,
+                            category,
+                            articleId,
+                            articleTitle,
+                            sectionTitle: currentSectionTitle,
+                            sectionAnchor: currentSectionAnchor,
+                            cleanText
+                        });
+                    }
+                    currentTexts = [];
+                };
+
+                art.blocks.forEach((block) => {
+                    if (block?.type === 'section') {
+                        if (currentTexts.length > 0 || currentSectionTitle) {
+                            flushChunk(currentSectionAnchor ? `t${tIndex - 1}` : 'intro');
+                        }
+                        currentSectionTitle = stripMarkup(block.title || '').replace(/\*\*/g, '');
+                        currentSectionAnchor = `${articleId}__t_${tIndex}`;
+                        tIndex += 1;
+                        if (block.subtitle) currentTexts.push(stripMarkup(block.subtitle));
+                    } else {
+                        const txt = extractBlockText(block);
+                        if (txt) currentTexts.push(txt);
+                    }
+                });
+
+                flushChunk(currentSectionAnchor ? `t${tIndex - 1}` : 'intro');
+                return;
+            }
+
+            // Format V1 : chaîne texte avec balises [T]
             const rawContent = typeof art.content === 'string' ? art.content : '';
 
             const parts = rawContent.split(/(?=\[T\])/);
