@@ -112,7 +112,7 @@ export default {
                 {
                     type: "list",
                     items: [
-                        { label: "Guides détaillés des modules partagés :", text: "[LINK: CLIENTS_CRM | CRM & Fidélité] • [LINK: FACTURATION_B2B | Facturation B2B] • [LINK: MARKETING_PROMOTIONS | Marketing & Promos] • [LINK: CATALOGUE_PIM | Catalogue] • [LINK: ACHATS_FOURNISSEURS | Achats] • [LINK: LOGISTIQUE_STOCKS | Logistique] • [LINK: ANALYTICS_REPORTING#suivi-devis-commandes-acomptes | Devis & Acomptes] • [LINK: WEBSETTINGS_MANAGER | Site Web] • [LINK: RAPPORTS_EXPORTS#audit-lignes-paniers-antifraude | Audit Anti-Fraude]." }
+                        { label: "Guides détaillés des modules partagés :", text: "[LINK: CLIENTS_CRM | CRM & Fidélité] • [LINK: FACTURATION_B2B | Facturation B2B] • [LINK: MARKETING_PROMOTIONS | Marketing & Promos] (offres réseau & suivi BigQuery multi-sites) • [LINK: CATALOGUE_PIM | Catalogue] • [LINK: ACHATS_FOURNISSEURS | Achats] • [LINK: LOGISTIQUE_STOCKS | Logistique] • [LINK: ANALYTICS_REPORTING#suivi-devis-commandes-acomptes | Devis & Acomptes] • [LINK: WEBSETTINGS_MANAGER | Site Web] • [LINK: RAPPORTS_EXPORTS#audit-lignes-paniers-antifraude | Audit Anti-Fraude]." }
                     ]
                 }
             ]

@@ -27,7 +27,7 @@ export default {
                             text: "Filtre simultanément sur **Désignation, Réf. interne, EAN, Marque, Mots-clés Web et déclinaisons** (tolérant aux douchettes AZERTY).",
                             bullets: [
                                 "Filtres combinables : Famille, Catégorie, Fournisseur, Stock Min/Max, Prix Min/Max.",
-                                "Boutons 3 cycles (Neutre → Actif → Inactif) : **Phyto** [ICON: Leaf | 12 | text-emerald-600], **Web** [ICON: Globe | 12 | text-indigo-600], **Photo** [ICON: ImageIcon | 12 | text-amber-600] + [BTN: ARCH.]."
+                                "Boutons 3 cycles (Neutre → Actif → Inactif) : **Phyto** [ICON: Leaf | 12 | text-emerald-600], **Web** [ICON: Globe | 12 | text-indigo-600], **Photo** [ICON: ImageIcon | 12 | text-amber-600], filtre [BTN: En promo] (badge orange cliquable `-20 %` / `Promo (2 var.)` ouvrant l'onglet Promotions) et [BTN: ARCH.]."
                             ]
                         },
                         {
@@ -94,7 +94,7 @@ export default {
             blocks: [
                 {
                     type: "intro",
-                    text: "La fiche article organise vos réglages en 6 onglets (Général & Tarifs, Logistique, Générateur d'Axes, Specs & Docs, E-commerce, Historique) avec bascule instantanée entre le parent et ses déclinaisons depuis la barre latérale."
+                    text: "La fiche article organise vos réglages en 7 onglets (Général & Tarifs, Logistique, Générateur d'Axes, Specs & Docs, E-commerce, Promotions, Historique) avec bascule instantanée entre le parent et ses déclinaisons depuis la barre latérale."
                 },
                 {
                     type: "cards",
@@ -247,6 +247,18 @@ export default {
                     variant: "tip",
                     title: "Onglet Historique (Rentabilité en direct)",
                     text: "Affiche le **Rythme hebdomadaire** (`4,2 /sem`), la **Qté vendue**, le **CA TTC**, la **Marge nette €** et le journal des **50 dernières transactions** (client, remise, marge par ligne, vendeur)."
+                },
+                {
+                    type: "section",
+                    title: "Onglet Promotions : Offres liées, simulation de marge et raccourcis"
+                },
+                {
+                    type: "list",
+                    items: [
+                        { label: "Liste classée & provenance :", text: "Regroupe les offres **Actives**, **Planifiées** et **Passées / désactivées** en précisant si l'article est ciblé directement ou hérite d'une offre Famille, Catégorie, Fournisseur ou Parent." },
+                        { label: "Simulateur Prix Net & Alerte Vente à Perte :", text: "Calcule en direct le prix net TTC après remise(s), la marge nette HT restante et déclenche une **alerte rouge** si la promotion fait passer sous le PA HT." },
+                        { label: "Bilan & raccourcis :", text: "Affiche les quantités vendues pendant chaque offre et propose aux profils autorisés ([PERM: Admin] / [PERM: Manager]) les boutons [BTN: Créer une promo sur cet article] et [BTN: Modifier / Voir l'offre]." }
+                    ]
                 }
             ]
         },

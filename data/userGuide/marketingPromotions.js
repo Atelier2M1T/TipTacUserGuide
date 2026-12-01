@@ -16,7 +16,18 @@ export default {
             blocks: [
                 {
                     type: "intro",
-                    text: "Programmez vos offres magasin, Web ou omnicanales depuis un annuaire filtrable ([BTN: Toutes], [BTN: Actives], [BTN: Planifiées], [BTN: Terminées]) — ou laissez la barre IA configurer le formulaire en une phrase."
+                    text: "Programmez et pilotez vos offres magasin, Web ou omnicanales depuis un annuaire filtrable sur 6 onglets ([BTN: Toutes], [BTN: Actives], [BTN: Planifiées], [BTN: Désactivées], [BTN: Expirées], [BTN: Archives]) avec filtres par canal, ciblage, mécanique (et magasin sur Cloud) et interrupteur d'activation directe — ou laissez la barre IA configurer le formulaire en une phrase."
+                },
+                {
+                    type: "section",
+                    title: "Suivi des performances et rentabilité des promotions ([BTN: Bilan])"
+                },
+                {
+                    type: "list",
+                    items: [
+                        { label: "Vue 30 jours auto & colonne Performances :", text: "À l'ouverture du module, la période commune bascule automatiquement sur les **30 derniers jours** (puis restaure votre période précédente à la sortie) pour afficher un bandeau de synthèse et les performances par ligne." },
+                        { label: "Tiroir détaillé [BTN: Bilan & Performances] :", text: "Mesure **utilisations, quantités, clients uniques, CA net promo TTC, coût des remises et marge nette HT**, l'**Effet Halo** (panier moyen avec promo + CA généré sur articles hors promo), l'**Impact Avant / Pendant** et le taux de retour des bons différés (Caisse vs Web / multi-sites Cloud)." }
+                    ]
                 },
                 {
                     type: "callout",
